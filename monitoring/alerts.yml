@@ -1,0 +1,26 @@
+groups:
+  - name: yayin-takvimi
+    rules:
+      - alert: YayinDown
+        expr: up{job="yayin-takvimi"} == 0
+        for: 1m
+        labels: { severity: critical }
+        annotations: { summary: "Yayın Takvimi bir dakikadır yanıt vermiyor" }
+      - alert: YayinHighErrorRate
+        expr: >
+          sum(rate(yayin_http_requests_total{status=~"5.."}[5m]))
+          / sum(rate(yayin_http_requests_total[5m])) > 0.05
+        for: 5m
+        labels: { severity: warning }
+        annotations: { summary: "İsteklerin %5'inden fazlası 5xx dönüyor" }
+      - alert: YayinSlowRequests
+        expr: >
+          histogram_quantile(0.95, sum by (le) (rate(yayin_http_request_seconds_bucket[5m]))) > 1
+        for: 10m
+        labels: { severity: warning }
+        annotations: { summary: "p95 istek süresi 1 saniyenin üstünde" }
+      - alert: YayinOverdueContent
+        expr: yayin_overdue_contents > 0
+        for: 30m
+        labels: { severity: info }
+        annotations: { summary: "Saati geçmiş, yayınlanmamış içerik var" }
