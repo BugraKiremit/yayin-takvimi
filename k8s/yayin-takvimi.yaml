@@ -1,0 +1,42 @@
+# Bonus: tek dosyada Deployment + Service. SECRET_KEY ve EDITOR_PASSWORD ayrı oluşturulur:
+#   kubectl create secret generic yayin-takvimi --from-literal=SECRET_KEY=... --from-literal=EDITOR_PASSWORD=...
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: yayin-takvimi
+  labels: { app: yayin-takvimi }
+spec:
+  replicas: 1 # SQLite tek yazar ister; ölçeklemek için DATABASE_URL ile PostgreSQL gerekir
+  strategy: { type: Recreate }
+  selector:
+    matchLabels: { app: yayin-takvimi }
+  template:
+    metadata:
+      labels: { app: yayin-takvimi }
+      annotations: { prometheus.io/scrape: "true", prometheus.io/port: "8000" }
+    spec:
+      securityContext: { runAsNonRoot: true, runAsUser: 10001, fsGroup: 10001 }
+      containers:
+        - name: web
+          image: ghcr.io/bugrakiremit/yayin-takvimi:latest
+          ports: [{ containerPort: 8000 }]
+          envFrom: [{ secretRef: { name: yayin-takvimi } }]
+          readinessProbe: { httpGet: { path: /readyz, port: 8000 }, periodSeconds: 10 }
+          livenessProbe: { httpGet: { path: /healthz, port: 8000 }, periodSeconds: 20 }
+          resources:
+            requests: { cpu: 50m, memory: 128Mi }
+            limits: { cpu: 500m, memory: 256Mi }
+          securityContext: { allowPrivilegeEscalation: false, readOnlyRootFilesystem: true }
+          volumeMounts:
+            - { name: data, mountPath: /data }
+            - { name: tmp, mountPath: /tmp }
+      volumes:
+        - { name: data, emptyDir: {} }
+        - { name: tmp, emptyDir: {} }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: yayin-takvimi }
+spec:
+  selector: { app: yayin-takvimi }
+  ports: [{ port: 80, targetPort: 8000 }]
