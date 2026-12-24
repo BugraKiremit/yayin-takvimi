@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block title %}{{ content.title }} · Yayın Takvimi{% endblock %}
+{% block content %}{% set s = 'gecikti' if late else content.status %}
+<div class="two"><article>
+  <p class="meta"><span class="tag" data-s="{{ s }}">{{ s }}</span> {{ content.platform }}</p>
+  <h1>{{ content.title }}</h1>
+  <p class="when">{{ content.publish_at.strftime('%d.%m.%Y, %H:%M') if content.publish_at else 'Yayın tarihi seçilmedi' }}</p>
+  {% if content.text %}<p class="text">{{ content.text }}</p>{% else %}<p class="none">Metin henüz yazılmadı.</p>{% endif %}
+  {% if content.media_url %}<p>Medya: <a href="{{ content.media_url }}" rel="noopener noreferrer">{{ content.media_url }}</a></p>{% endif %}
+  {% if content.published_url %}<p>Yayın: <a href="{{ content.published_url }}" rel="noopener noreferrer">{{ content.published_url }}</a></p>{% endif %}
+</article>
+<aside>
+  {% if editor and (actions or can_publish) %}<section class="panel"><h2>Sonraki adım</h2>
+    {% if can_publish %}<form method="post" action="/icerik/{{ content.id }}/durum" class="stack"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="hedef" value="yayınlandı">
+      <label>Yayınlanan gönderinin bağlantısı<input type="url" name="published_url" placeholder="https://" required></label><button class="button">Yayınlandı olarak işaretle</button></form>{% endif %}
+    {% for target, label in actions %}<form method="post" action="/icerik/{{ content.id }}/durum"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="hedef" value="{{ target }}"><button class="button {{ 'ghost' if can_publish or not loop.first or target == 'iptal' }}">{{ label }}</button></form>{% endfor %}
+    <p class="small">{% if can_edit %}<a href="/icerik/{{ content.id }}/duzenle">Düzenle</a>{% endif %}</p>
+    {% if can_delete %}<form method="post" action="/icerik/{{ content.id }}/sil"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="link danger">Kalıcı olarak sil</button></form>{% endif %}
+  </section>{% elif not editor %}<p class="none">Değiştirmek için <a href="/giris">editör girişi</a> yap.</p>{% endif %}
+  <section><h2>Geçmiş</h2><ol class="history">{% for h in content.history %}<li><b>{{ h.new }}</b><time>{{ h.at.strftime('%d.%m.%Y %H:%M') }}</time></li>{% endfor %}</ol></section>
+</aside></div>
+{% endblock %}

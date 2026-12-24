@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block title %}{{ heading }} · Yayın Takvimi{% endblock %}
+{% block content %}
+<div class="head"><h1>{{ heading }}</h1>
+  <div class="pager"><a href="/?ay={{ before }}{% if platform %}&platform={{ platform }}{% endif %}" aria-label="Önceki ay">←</a><a href="/">Bugün</a><a href="/?ay={{ after }}{% if platform %}&platform={{ platform }}{% endif %}" aria-label="Sonraki ay">→</a></div></div>
+{% if late %}<p class="flash bad" role="status">{{ late|length }} içeriğin yayın saati geçti:
+  {% for c in late %}<a href="/icerik/{{ c.id }}">{{ c.title }}</a>{{ ", " if not loop.last }}{% endfor %}</p>{% endif %}
+<ul class="filter" aria-label="Platform filtresi"><li><a href="/?ay={{ current }}" {% if not platform %}aria-current="true"{% endif %}>Tümü</a></li>
+  {% for p in platforms %}<li><a href="/?ay={{ current }}&platform={{ p }}" {% if p == platform %}aria-current="true"{% endif %}>{{ p }}</a></li>{% endfor %}</ul>
+<table class="month"><thead><tr>{% for d in ["Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi","Pazar"] %}<th scope="col">{{ d }}</th>{% endfor %}</tr></thead>
+<tbody>{% for week in weeks %}<tr>{% for day in week %}{% set items = days.get(day, []) %}
+  <td class="{{ 'other' if day.month != month }} {{ 'today' if day == today }} {{ 'empty' if not items }}"><time datetime="{{ day.isoformat() }}">{{ day.day }}<span class="full"> {{ day.strftime('%d.%m') }}</span></time>
+  {% for c in items %}<a class="post" data-s="{{ 'gecikti' if overdue(c) else c.status }}" href="/icerik/{{ c.id }}"><b>{{ c.publish_at.strftime('%H:%M') }}</b> {{ c.title }}<small>{{ c.platform }}, {{ 'gecikti' if overdue(c) else c.status }}</small></a>{% endfor %}</td>
+{% endfor %}</tr>{% endfor %}</tbody></table>
+<h2>Durumlar</h2>
+<dl class="counts">{% for s, n in counts.items() %}<div data-s="{{ s }}"><dt>{{ s }}</dt><dd><a href="/icerikler?durum={{ s }}">{{ n }}</a></dd></div>{% endfor %}</dl>
+<p><a href="/takvim.ics">Planlananları takvimine ekle (.ics)</a></p>
+{% endblock %}

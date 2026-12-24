@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block title %}{{ 'Düzenle' if content_id else 'İçerik ekle' }} · Yayın Takvimi{% endblock %}
+{% block content %}<h1>{{ 'İçeriği düzenle' if content_id else 'İçerik ekle' }}</h1>
+{% if error %}<p class="flash bad" role="alert">{{ error }}</p>{% endif %}
+<form id="form" class="two" method="post" action="{{ '/icerik/%d/duzenle' % content_id if content_id else '/icerik/yeni' }}" data-id="{{ content_id or '' }}">
+<input type="hidden" name="csrf" value="{{ csrf }}">
+<div class="stack">
+  <label>Başlık<input name="title" maxlength="120" required value="{{ v.title if v else '' }}"></label>
+  <label>Platform<select name="platform" id="platform">{% for p in platforms %}<option data-limit="{{ limits[p].text }}" {% if v and v.platform == p %}selected{% endif %}>{{ p }}</option>{% endfor %}</select></label>
+  <label for="text">Metin</label><textarea id="text" name="text" rows="8" maxlength="10000" aria-describedby="count">{{ v.text if v else '' }}</textarea>
+  <p id="count" class="small" aria-live="polite"></p>
+  <label>Görsel ya da video bağlantısı<input type="url" name="media_url" placeholder="https://" value="{{ v.media_url if v else '' }}"></label>
+  <label>Yayın tarihi ve saati<input type="datetime-local" name="publish_at" value="{{ v.publish_at.strftime('%Y-%m-%dT%H:%M') if v and v.publish_at else '' }}"></label>
+  <button class="button">Kaydet</button>
+</div>
+<aside class="panel"><h2>Planlamaya hazır mı?</h2><div id="result" aria-live="polite"><p class="small">Alanları doldurdukça kontrol edilir. Eksik içerik de kaydedilebilir, ama planlanamaz.</p></div></aside>
+</form><script src="/static/form.js" defer></script>{% endblock %}
