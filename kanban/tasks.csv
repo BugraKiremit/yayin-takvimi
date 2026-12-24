@@ -1,18 +1,18 @@
 ﻿ID,Title,Label,Plan Week,Status,Task Description,Acceptance Criteria,Evidence
-YT-01,Gereksinimlerin belirlenmesi,Development,Hafta 1,Done,"Atanan konu incelenir, kapsam ve fonksiyonel gereksinimler yazılır.",FR-01–FR-06 yazıldı; her biri bir fonksiyona bağlı; kapsam dışı konular belirtildi,commit 8269c67 (README.md)
-YT-02,Mimari ve veri modeli,Development,Hafta 1,Done,"Katmanlar, durum geçişleri ve tablolar tasarlanır.",Mimari diyagramı var; veri modeli var; kararların gerekçesi yazıldı,commit 8269c67 (docs/architecture.md)
-YT-03,Git deposu ve dal kuralı,Git,Hafta 1,To Do,"GitHub deposu açılır, özellikler dallarda geliştirilir.",Kod GitHub'da; en az iki özellik dalı PR ile birleştirildi,
-YT-04,F1: İçerik ekleme ve düzenleme,Development,Hafta 2,Done,"Editör beş platform için içerik ekler, düzenler ve siler.",Karakter sınırı iki yönden test edildi; hatada yazılanlar kaybolmuyor; yayınlanan içerik değişmiyor,"commit df39a95, caf48ce"
-YT-05,F2: Yayın tarihi ve çakışma kontrolü,Development,Hafta 3,Done,"Yayın saati seçilir, çakışma engellenir, uygun saat önerilir.","59 dakika çakışıyor, 60 dakika çakışmıyor; geçmiş tarih reddediliyor; öneri kurala uyuyor","commit df39a95, caf48ce"
-YT-06,F3: Durum takibi,Development,Hafta 3,Done,İçerik fikirden yayına kadar izlenir.,İzinsiz geçiş reddediliyor; geçmiş görünüyor; geciken içerik işaretleniyor,"commit df39a95, caf48ce"
-YT-07,F4: Takvim görünümü ve .ics,Development,Hafta 4,Done,Ay görünümü ve takvim dosyası hazırlanır.,Platform filtresi çalışıyor; telefonda okunuyor; saatler takvime doğru aktarılıyor,"commit df39a95, caf48ce"
-YT-08,"F5: Liste, filtre ve CSV",Development,Hafta 4,Done,"İçerikler listelenir, filtrelenir ve indirilir.",Arama ve filtre çalışıyor; CSV tarih ve durumu içeriyor; formül koruması var,commit caf48ce
-YT-09,Editör girişi ve form güvenliği,Development,Hafta 4,Done,Değişiklikler parola ve CSRF ile korunur.,Ziyaretçi değişiklik yapamıyor; CSRF'siz form reddediliyor; beş hatalı girişte 429,commit caf48ce
+YT-01,Gereksinimlerin belirlenmesi,Development,Hafta 1,Done,"Atanan konu incelenir, kapsam ve fonksiyonel gereksinimler yazılır.",FR-01–FR-06 yazıldı; her biri bir fonksiyona bağlı; kapsam dışı konular belirtildi,commit 81e4f20 (README.md)
+YT-02,Mimari ve veri modeli,Development,Hafta 1,Done,"Katmanlar, durum geçişleri ve tablolar tasarlanır.",Mimari diyagramı var; veri modeli var; kararların gerekçesi yazıldı,commit 81e4f20 (docs/architecture.md)
+YT-03,Git deposu ve dal kuralı,Git,Hafta 1,Done,"GitHub deposu açılır, özellikler dallarda geliştirilir.",Kod GitHub'da; en az iki özellik dalı PR ile birleştirildi,"PR #1 ve PR #2, main dalına merge edildi (24.12.2026)"
+YT-04,F1: İçerik ekleme ve düzenleme,Development,Hafta 2,Done,"Editör beş platform için içerik ekler, düzenler ve siler.",Karakter sınırı iki yönden test edildi; hatada yazılanlar kaybolmuyor; yayınlanan içerik değişmiyor,commit 85abedb
+YT-05,F2: Yayın tarihi ve çakışma kontrolü,Development,Hafta 3,Done,"Yayın saati seçilir, çakışma engellenir, uygun saat önerilir.","59 dakika çakışıyor, 60 dakika çakışmıyor; geçmiş tarih reddediliyor; öneri kurala uyuyor",commit 85abedb
+YT-06,F3: Durum takibi,Development,Hafta 3,Done,İçerik fikirden yayına kadar izlenir.,İzinsiz geçiş reddediliyor; geçmiş görünüyor; geciken içerik işaretleniyor,commit 85abedb
+YT-07,F4: Takvim görünümü ve .ics,Development,Hafta 4,Done,Ay görünümü ve takvim dosyası hazırlanır.,Platform filtresi çalışıyor; telefonda okunuyor; saatler takvime doğru aktarılıyor,commit 85abedb
+YT-08,"F5: Liste, filtre ve CSV",Development,Hafta 4,Done,"İçerikler listelenir, filtrelenir ve indirilir.",Arama ve filtre çalışıyor; CSV tarih ve durumu içeriyor; formül koruması var,commit 85abedb
+YT-09,Editör girişi ve form güvenliği,Development,Hafta 4,Done,Değişiklikler parola ve CSRF ile korunur.,Ziyaretçi değişiklik yapamıyor; CSRF'siz form reddediliyor; beş hatalı girişte 429,commit 85abedb
 YT-10,Otomatik testler,Testing,Hafta 5,Done,Birim ve entegrasyon testleri yazılır.,En az 3 birim testi var; kapsam en az %85; tüm testler geçiyor,"35 test, %98 kapsam (yerel, 21.12.2026)"
-YT-11,CI hattı,CI/CD,Hafta 5,To Do,"GitHub Actions'ta analiz, test, güvenlik taraması ve imaj derleme çalışır.",Tüm adımlar yeşil; kapsam raporu saklanıyor,Yapılandırma hazır: commit 1f97f3d
-YT-12,Docker imajı,Docker,Hafta 6,To Do,Uygulama root olmayan bir imaja paketlenir.,İmaj derleniyor; duman testi geçiyor; konteyner UID 10001 ile çalışıyor,Dockerfile hazır: commit 1f97f3d
-YT-13,Bulut dağıtımı,Cloud,Hafta 7,To Do,İmaj Render üzerinde yayına alınır.,Genel adres açılıyor; /readyz 200 dönüyor; yeni sürüm CI'dan sonra otomatik yayınlanıyor,
-YT-14,İzleme ve loglama,Cloud,Hafta 7,To Do,"JSON log, metrikler ve uyarı kuralları eklenir.",/metrics çalışıyor; loglarda istek kimliği var; canlı ekran görüntüsü alındı,"Kod hazır: commit caf48ce, 1f97f3d"
-YT-15,Bonus: Kubernetes bildirimi,Cloud,Hafta 7,To Do,Deployment ve Service dosyası hazırlanır ve kümede denenir.,Prob ve kaynak sınırları tanımlı; küme üzerinde denendi,k8s/yayin-takvimi.yaml 1f97f3d; küme denemesi yapılmadı
+YT-11,CI hattı,CI/CD,Hafta 5,Done,"GitHub Actions'ta analiz, test, güvenlik taraması ve imaj derleme çalışır.",Tüm adımlar yeşil; kapsam raporu saklanıyor,.github/workflows/ci.yml; actions/runs/51648163429
+YT-12,Docker imajı,Docker,Hafta 6,Done,Uygulama root olmayan bir imaja paketlenir.,İmaj derleniyor; duman testi geçiyor; konteyner UID 10001 ile çalışıyor,"Dockerfile, scripts/smoke.sh; CI image işi: actions/runs/51648163429"
+YT-13,Bulut dağıtımı,Cloud,Hafta 7,To Do,İmaj Render üzerinde yayına alınır.,Genel adres açılıyor; /readyz 200 dönüyor; yeni sürüm CI'dan sonra otomatik yayınlanıyor,render.yaml hazır (commit 1f117c9)
+YT-14,İzleme ve loglama,Cloud,Hafta 7,To Do,"JSON log, metrikler ve uyarı kuralları eklenir.",/metrics çalışıyor; loglarda istek kimliği var; canlı ekran görüntüsü alındı,"Kod hazır: commit 85abedb, e2e78b0"
+YT-15,Bonus: Kubernetes bildirimi,Cloud,Hafta 7,To Do,Deployment ve Service dosyası hazırlanır ve kümede denenir.,Prob ve kaynak sınırları tanımlı; küme üzerinde denendi,k8s/yayin-takvimi.yaml (commit 1f117c9); küme denemesi yapılmadı
 YT-16,Final raporu,Documentation,Hafta 8,To Do,4–6 sayfalık teknik rapor yazılır.,Şablonun tüm bölümleri dolu; 4–6 sayfa; bağlantılar çalışıyor,
 YT-17,Final sunumu ve video,Documentation,Hafta 8,To Do,"Kamera açık, en fazla 5 dakikalık video ve canlı demo hazırlanır.","Uygulama, Kanban, CI/CD ve bulut gösterildi; süre 5 dakikayı aşmıyor",
